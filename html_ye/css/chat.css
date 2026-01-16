@@ -1,0 +1,140 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+body {
+  font-family: Helvetica Neue, Tahoma, Arial, PingFangSC-Regular, Hiragino Sans GB, Microsoft Yahei, sans-serif;
+}
+a {
+  color: #333;
+  text-decoration: none;
+}
+img {
+  vertical-align: middle;
+  width: 100%;
+  height: 100%;
+}
+ul {
+  list-style: none;
+}
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.box {
+  position: absolute;
+  top: 0px;
+  z-index: 1;
+  width: 1910px;
+  height: 910px;
+  background-image: url('../../res/chat_bac.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0.4;
+}
+.chatZone {
+  position: relative;
+  z-index: 2;
+  margin: 20px auto;
+  height: 870px;
+  width: 1400px;
+}
+.chatZone .talkzone {
+  width: 1400px;
+  height: 600px;
+  background-color: whitesmoke;
+  border-radius: 3%;
+  padding: 10px 50px;
+  overflow: auto;
+}
+.chatZone .talkzone .message .myword {
+  display: block;
+  margin-top: 50px;
+  width: 80vw;
+  overflow: hidden;
+}
+.chatZone .talkzone .message .myword .mywordline {
+  float: right;
+}
+.chatZone .talkzone .message .myword .mywordline .avatar {
+  float: left;
+  height: 70px;
+  width: 70px;
+  margin-right: 20px;
+  background-color: coral;
+  border-radius: 50%;
+}
+.chatZone .talkzone .message .myword .mywordline .avatar_c .nickname {
+  color: #898989;
+}
+.chatZone .talkzone .message .myword .mywordline .avatar_c .nickname .saytime {
+  margin-left: 30px;
+}
+.chatZone .talkzone .message .myword .mywordline .avatar_c .content {
+  width: 600px;
+}
+.chatZone .talkzone .message .otherword {
+  display: block;
+  width: 1200px;
+  margin-top: 50px;
+  overflow: hidden;
+}
+.chatZone .talkzone .message .otherword .otherwordline {
+  float: left;
+}
+.chatZone .talkzone .message .otherword .otherwordline .avatar {
+  float: left;
+  height: 70px;
+  width: 70px;
+  margin-right: 20px;
+  background-color: coral;
+  border-radius: 50%;
+}
+.chatZone .talkzone .message .otherword .otherwordline .avatar_c .nickname {
+  color: #898989;
+}
+.chatZone .talkzone .message .otherword .otherwordline .avatar_c .nickname .saytime {
+  margin-left: 30px;
+}
+.chatZone .talkzone .message .otherword .otherwordline .avatar_c .content {
+  width: 600px;
+}
+.chatZone .inputzone {
+  position: relative;
+  width: 1400px;
+  height: 240px;
+  background-color: #c8c8c8;
+  border-radius: 3%;
+  padding: 10px 0px 10px 0px;
+  margin-top: 10px;
+}
+.chatZone .inputzone .textzone {
+  display: block;
+  height: 140px;
+  width: 1350px;
+  margin: auto;
+  font-size: 20px;
+}
+.chatZone .inputzone .SendMsg {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  height: 50px;
+  width: 100px;
+  text-align: center;
+  color: #07C160;
+  font-size: 16px;
+  line-height: 50px;
+  background-color: #e9e9e9;
+  border-radius: 5%;
+  border: 0ch;
+}
+.chatZone .inputzone .SendMsg:hover {
+  background-color: #d2d2d2;
+}

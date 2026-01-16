@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/register.css">
+    <script src="../out_res/jquery.js"></script>
+</head>
+<body>
+    <div class="box">
+        <div class="loginZone">
+            <div class="topZ">蜀门手游GM管理后台</div>
+            <div class="nameinputZone">
+                <input id="nameinput" placeholder="请输入用户名" type="text" name="nickname">
+            </div>
+            <div class="passinputZone">
+                <input id="passinput" placeholder="请输入密码"type="text" name="password">
+            </div>
+            <div class="realnameinputZone">
+                <input id="passinput" placeholder="请输入您的真实姓名"type="text" name="realname">
+            </div>
+            <div class="buttonZone">
+                <button class="loginBut" type="submit">注册</button>
+            </div>
+            <div class="bottomZone">
+                注册一个吧，亏不了钱的<br>注意填写你的真实姓名喔，放心
+                <div class="backtolog"><u>不注册了，返回登录</u></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        $(".backtolog u").on('click',function(){
+            window.location.href = './login.html'
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+@import 'base.less';
+@vw: 3.75vw;
+
+.box {
+    position: absolute;
+    top: 0px;
+    z-index: 1;
+    width: 1910px;
+    height: 910px;
+    background-image: url('../../res/chat_bac.jpg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    opacity: 0.4;
+}
+.chatZone{
+    position: relative;
+    z-index: 2;
+    margin: 20px auto;
+    height: 870px;
+    width: 1400px;
+    .talkzone{
+        width: 1400px;
+        height: 600px;
+        background-color: whitesmoke;
+        border-radius: 3%;
+        padding: 10px 50px;
+        overflow: auto;
+        .message{
+            .myword{
+                display: block;
+                margin-top: 50px;
+                width: 80vw;
+                overflow: hidden;
+                .mywordline{
+                    float: right;
+                    .avatar{
+                        float: left;
+                        height: 70px;
+                        width: 70px;
+                        margin-right: 20px;
+                        background-color: coral;
+                        border-radius:50%;
+                    }
+                    .avatar_c{
+                        .nickname{
+                            color: #898989;
+                            .saytime{
+                                margin-left: 30px;
+                            }
+                        }
+                        .content{
+                            width: 600px;
+                        }
+                    }
+                }
+            }
+            .otherword{
+                display: block;
+                width: 1200px;
+                margin-top: 50px;
+                overflow: hidden;
+                .otherwordline{
+                    float: left;
+                    .avatar{
+                        float: left;
+                        height: 70px;
+                        width: 70px;
+                        margin-right: 20px;
+                        background-color: coral;
+                        border-radius:50%;
+                    }
+                    .avatar_c{
+                        .nickname{
+                            color: #898989;
+                            .saytime{
+                                margin-left: 30px;
+                            }
+                        }
+                        .content{
+                            width: 600px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    .inputzone{
+        position: relative;
+        width: 1400px;
+        height: 240px;
+        background-color: rgb(200, 200, 200) ;
+        border-radius: 3%;
+        padding: 10px 0px 10px 0px;
+        margin-top: 10px;
+        .textzone{
+            display: block;
+            height: 140px;
+            width: 1350px;
+            margin: auto;
+            font-size: 20px;
+        }
+        .SendMsg{
+            position: absolute;
+            right: 20px;
+            bottom: 20px;
+            height: 50px;
+            width: 100px;
+            text-align: center;
+            color: #07C160;
+            font-size: 16px; 
+            line-height: 50px;
+            background-color: #e9e9e9;
+            border-radius: 5%;
+            border: 0ch;
+        }
+        .SendMsg:hover{
+            background-color:rgba(210, 210, 210, 1)
+        }
+    }
+}

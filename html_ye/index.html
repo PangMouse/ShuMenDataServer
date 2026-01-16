@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+</head>
+<body>
+    <script>
+        console.log('ok1')
+        $.post("http://172.16.30.59:8833/api/register",{name:"root",password:"122327"},function(res){
+            document.write(res.message)
+            document.write('register_doc_ok')
+        })
+        // $.ajax({
+        //     type:'post',
+        //     url:'http://172.16.30.59:8833/api/login',
+        //     data:{name:"root",password:"122327"
+        //     },
+        //     success:function(res){
+        //         document.write('login_doc_ok')
+        //         document.write(res.message)
+        //     }
+        // })
+        console.log('ok3')
+    </script>
+</body>
+</html>

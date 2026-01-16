@@ -1,0 +1,106 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+body {
+  font-family: Helvetica Neue, Tahoma, Arial, PingFangSC-Regular, Hiragino Sans GB, Microsoft Yahei, sans-serif;
+}
+a {
+  color: #333;
+  text-decoration: none;
+}
+img {
+  vertical-align: middle;
+  width: 100%;
+  height: 100%;
+}
+ul {
+  list-style: none;
+}
+.ellipsis-2 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.box {
+  background-image: url('../../res/login_bac.jpg');
+  background-size: cover;
+  background-repeat: no-repeat;
+  width: 100vw;
+  height: 100vh;
+  border: 1px solid white;
+}
+.box .loginZone {
+  height: 558px;
+  width: 460px;
+  margin: 200px auto;
+  border: 1px solid white;
+  background-color: white;
+  border-radius: 10%;
+}
+.box .loginZone .topZ {
+  width: 100%;
+  height: 130px;
+  border-bottom: 1px solid white;
+  line-height: 120px;
+  font-size: 26px;
+  color: #0096FA;
+  text-align: center;
+}
+.box .loginZone .nameinputZone,
+.box .loginZone .passinputZone,
+.box .loginZone .realnameinputZone {
+  height: 50px;
+  margin-top: 25px;
+  margin-right: auto;
+}
+.box .loginZone .nameinputZone input,
+.box .loginZone .passinputZone input,
+.box .loginZone .realnameinputZone input {
+  display: block;
+  margin: auto;
+  border: 0;
+  outline: 0;
+  border-radius: 5%;
+  background-color: rgba(0, 0, 0, 0.04);
+  height: 40px;
+  width: 312px;
+  font-size: 18px;
+}
+.box .loginZone .buttonZone {
+  width: 100%;
+  height: 120px;
+  text-align: center;
+  padding-top: 70px;
+}
+.box .loginZone .buttonZone .loginBut {
+  height: 40px;
+  width: 264px;
+  background-color: rgba(0, 150, 250, 0.5);
+  border-radius: 3%;
+  border: 0;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+.box .loginZone .bottomZone {
+  height: 50px;
+  text-align: center;
+  padding-top: 10px;
+  color: #858585;
+  font-size: 12px;
+}
+.box .loginZone .bottomZone .backtolog {
+  margin-top: 5px;
+}
+.box .loginZone .bottomZone .backtolog u {
+  display: block;
+  margin: auto;
+  width: 200px;
+  cursor: pointer;
+}

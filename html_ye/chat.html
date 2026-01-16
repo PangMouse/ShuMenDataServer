@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/chat.css">
+    <link rel="stylesheet" href="./css/bootstrap.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
+    <script src="./css/bootstrap.js"></script>
+</head>
+<body>
+    <div class="box"></div>
+    <div class="chatZone">
+        <div class="talkzone">
+            <ul class="message">
+                <li class="myword">
+                    <div class="mywordline">
+                        <div class="avatar"></div>
+                        <div class="avatar_c">
+                            <div class="nickname">胖老鼠 <span class="saytime">2025/06/06 11:46:20</span></div>
+                            <div class="content">6月5日晚，杨幂在社交平台上晒出蛋糕图，6月5日晚</div>
+                        </div>
+                    </div>                    
+                </li>
+                <li class="otherword">
+                    <div class="otherwordline">
+                        <div class="avatar"></div>
+                        <div class="avatar_c">
+                            <div class="nickname">大猪头<span class="saytime">2025/06/06 11:47:20</span></div>
+                            <div class="content">6月5日晚，杨幂在社交平台上晒出蛋糕图，6月5日晚，杨幂在社交平台上晒出蛋糕图6月5日晚，杨幂在社交平台上晒出蛋糕图6月5日晚，杨幂在社交平台上晒出蛋糕图6月5日晚，杨幂在社交平台上晒出蛋糕图6月5日晚，杨幂在社交平台上晒出蛋糕图章子怡评论：上海咱们约蛋糕局。此前报道，6月3日，《酱园弄》第一部《酱园弄·悬案》</div>
+                        </div>
+                    </div>
+                    
+                </li>
+                <li class="myword">
+                    <div class="mywordline">
+                        <div class="avatar"></div>
+                        <div class="avatar_c">
+                            <div class="nickname">胖老鼠<span class="saytime">2025/06/06 11:47:20</span></div>
+                            <div class="content">6月5日晚，杨幂在社交平台上晒出蛋糕图，6月5日晚</div>
+                        </div>
+                    </div>
+                    
+                </li>
+            </ul>
+        </div>
+        <div class="inputzone">
+            <textarea class='textzone'></textarea>
+            <button class="SendMsg" type="submit">发送(回车)</button>
+        </div>
+    </div>
+    <script>
+        let myID 
+        let xuanran
+        let xuanran_number=0
+        function Xuan_Ran(){
+            if (xuanran_number === 0){
+                $('.message').html('')
+                xuanran_number = 1
+            }
+            //如果是第一次渲染，清楚聊天框内容
+            $.ajax({
+            url:"http://172.16.30.59:8833/chat/content",
+            type:"GET",
+            beforeSend:function(xhr){
+                xhr.setRequestHeader("Authorization","Bearer "+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOjcsInBhc3N3b3JkIjoiIiwidXNlcl9uYW1lIjoiTW91c2UyIiwidXNlcl9waWMiOiIiLCJpYXQiOjE3NDk1MTk4OTQsImV4cCI6MTc0OTU1NTg5NH0.bYOXEshbEISX7c_6Pc8tX8Wbct9Vlcv9J1uFa3dZCIA")
+            },
+            success:function(response){
+                if(xuanran === undefined){
+                }else if(xuanran.length === response.length){
+                    return;
+                }
+                console.log("要开始渲染了");
+                myID = response[response.length-1]
+                xuanran = response
+                console.log(xuanran);
+                console.log(myID);
+                $('.message').html('')
+                for (i=0 ; i <= xuanran.length-2 ; i++){
+                    if(xuanran[i].talk_person_id === myID){
+                        $('.message').append(`
+                            <li class="myword">
+                                <div class="mywordline">
+                                    <div class="avatar"></div>
+                                    <div class="avatar_c">
+                                        <div class="nickname">`+ xuanran[i].talk_person_name +`<span class="saytime">`+ time_alter(xuanran[i].time) +`</span></div>
+                                        <div class="content">`+ xuanran[i].talk_content + `</div>
+                                    </div>
+                                </div>                    
+                            </li>`)
+                    }else{
+                        $('.message').append(`
+                            <li class="otherword">
+                                <div class="otherwordline">
+                                    <div class="avatar"></div>
+                                    <div class="avatar_c">
+                                    <div class="nickname">`+ xuanran[i].talk_person_name +`<span class="saytime">`+ time_alter(xuanran[i].time) +`</span></div>
+                                    <div class="content">`+ xuanran[i].talk_content + `</div>
+                                    </div>
+                                </div>
+                            </li>
+                        `) 
+                    }
+            }
+            $('.talkzone').scrollTop(99999999)
+            }})
+        }
+        $(".SendMsg").on('click',function(){
+            if($(".textzone").val().trim()!==''){
+                $.ajax({
+                url:"http://172.16.30.59:8833/chat/speak",
+                type:"POST",
+                beforeSend:function(xhr){
+                    xhr.setRequestHeader("Authorization","Bearer "+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySUQiOjcsInBhc3N3b3JkIjoiIiwidXNlcl9uYW1lIjoiTW91c2UyIiwidXNlcl9waWMiOiIiLCJpYXQiOjE3NDk1MTk4OTQsImV4cCI6MTc0OTU1NTg5NH0.bYOXEshbEISX7c_6Pc8tX8Wbct9Vlcv9J1uFa3dZCIA")
+                },
+                data:{content:$(".textzone").val(),talk_person_id:myID},
+                success:function(){
+                    $(".textzone").val("")
+                    Xuan_Ran()
+                }
+            })
+        }})
+        $(window).keydown(function(e){
+            if(e.keyCode ===13 ){
+                $(".SendMsg").click()
+            }
+        })
+        function time_alter(oldtime){
+            let dateInUtc = new Date(oldtime)
+            let formDate = dateInUtc.toLocaleDateString('zh-CN',{
+                year:'numeric',
+                month:'long',
+                day:'numeric',
+                hour:'numeric',
+                minute:'numeric',
+                second:'numeric'
+            })
+            return formDate
+        }
+        $(function(){
+            Xuan_Ran()
+            const intervalid = setInterval(()=>{
+                Xuan_Ran()
+            },2000)
+        })
+        //这里是执行函数
+    </script>
+</body>
+</html>

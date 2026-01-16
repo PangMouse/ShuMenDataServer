@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/login.css">
+    <script src="../out_res/jquery.js"></script>
+</head>
+<body>
+    <div class="box">
+        <div class="loginZone">
+            <div class="topZ">蜀门手游GM管理后台</div>
+            <div class="nameinputZone">
+                <input id="nameinput" placeholder="请输入用户名" type="text" name="nickname">
+            </div>
+            <div class="passinputZone">
+                <input id="passinput" placeholder="请输入密码"type="text" name="password">
+            </div>
+            <div class="buttonZone">
+                <button class="loginBut" type="submit">登录</button>
+                <button class="GotoReg" type="submit">注册账号</button>
+            </div>
+            <div class="bottomZone">
+                本页面的所有版权归一只喜欢加班的大鼠所有<br>2025年5月29日
+            </div>
+        </div>
+    </div>
+    <script>
+        $(".GotoReg").on('click',function(){
+            window.location.href = './register.html'
+        })
+    </script>
+</body>
+</html>
