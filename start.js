@@ -32,7 +32,7 @@ app.use((req, res, next) => {
 
 //添加express解析中间件
 app.use(
-  expressJWT({ secret: config.jwSecertKey }).unless({ path: [/^\/api\//] })
+  expressJWT({ secret: config.jwSecertKey }).unless({ path: [/^\/api\//] }),
 );
 
 const users = require("./router/user");
